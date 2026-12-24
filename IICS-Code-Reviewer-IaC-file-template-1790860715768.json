@@ -1,0 +1,367 @@
+{
+  "Metadata": {
+    "AWSToolsMetrics": {
+      "IaC_Generator": "arn:aws:cloudformation:us-east-1:446205069645:generatedTemplate/dedd2f96-b6d5-44d8-9cbf-7d4326ca2735"
+    }
+  },
+  "Parameters": {
+    "LambdaFunction410mylambdaCodeZipFileS4OBZ": {
+      "NoEcho": "true",
+      "Type": "String",
+      "Description": "(Node.js and Python) The source code of your Lambda function. If you include your function source inline with this parameter, CFN places it in a file named ``index`` and zips it to create a [deployment package](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-package.html). This zip file cannot exceed 4MB. For the ``Handler`` property, the first part of the handler identifier must be ``index``. For example, ``index.handler``.\n  When you specify source code inline for a Node.js function, the ``index`` file that CFN creates uses the extension ``.js``. This means that Node.js treats the file as a CommonJS module.\n When using Node.js 24 or later, Node.js can automatically detect if a ``.js`` file should be treated as CommonJS or as an ES module. To enable auto-detection, add the ``--experimental-detect-module`` flag to the ``NODE_OPTIONS`` environment variable. For more information, see [Experimental Node.js features](https://docs.aws.amazon.com//lambda/latest/dg/lambda-nodejs.html#nodejs-experimental-features).\n   For JSON, you must escape quotes and special characters such as newline (``\\n``) with a backslash.\n If you specify a function that interacts with an AWS CloudFormation custom resource, you don't have to write your own functions to send responses to the custom resource that invoked the function. AWS CloudFormation provides a response module ([cfn-response](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-lambda-function-code-cfnresponsemodule.html)) that simplifies sending responses. See [Using Lambda with CloudFormation](https://docs.aws.amazon.com/lambda/latest/dg/services-cloudformation.html) for details."
+    },
+    "LambdaFunction410mylambdaCodeImageUriGyg9d": {
+      "NoEcho": "true",
+      "Type": "String",
+      "Description": "URI of a [container image](https://docs.aws.amazon.com/lambda/latest/dg/lambda-images.html) in the Amazon ECR registry."
+    },
+    "LambdaFunction410mylambdaCodeS3ObjectVersionN6cWg": {
+      "NoEcho": "true",
+      "Type": "String",
+      "Description": "For versioned objects, the version of the deployment package object to use."
+    },
+    "LambdaFunction410mylambdaCodeS3ObjectStorageModeiXmpT": {
+      "NoEcho": "true",
+      "Type": "String",
+      "Description": "Specifies the storage mode for the deployment package. Use ``COPY`` to store the package in LAMlong-managed storage. Use ``REFERENCE`` to read the package directly from the Amazon S3 bucket. If omitted, the default is ``COPY``.Possible values: [COPY, REFERENCE]\nThis property can be replaced with other types"
+    },
+    "LambdaFunction410mylambdaCodeS3BucketEGQP1": {
+      "NoEcho": "true",
+      "Type": "String",
+      "Description": "An Amazon S3 bucket in the same AWS-Region as your function. The bucket can be in a different AWS-account."
+    },
+    "LambdaFunction410mylambdaCodeS3KeyMwpHs": {
+      "NoEcho": "true",
+      "Type": "String",
+      "Description": "The Amazon S3 key of the deployment package."
+    },
+    "LambdaFunction410mylambdaCodeSourceKMSKeyArnAFhFF": {
+      "NoEcho": "true",
+      "Type": "String",
+      "Description": "The ARN of the KMSlong (KMS) customer managed key that's used to encrypt your function's .zip deployment package. If you don't provide a customer managed key, Lambda uses an [owned key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-owned-cmk)."
+    }
+  },
+  "Resources": {
+    "ApiGatewayV2Deployment": {
+      "UpdateReplacePolicy": "Retain",
+      "Type": "AWS::ApiGatewayV2::Deployment",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "ApiId": "6kq5h4p1k4",
+        "Description": "Automatic deployment triggered by changes to the Api configuration"
+      }
+    },
+    "IAMInstanceProfile410myrole": {
+      "UpdateReplacePolicy": "Retain",
+      "Type": "AWS::IAM::InstanceProfile",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "Path": "/",
+        "Roles": [
+          "410-my-role"
+        ],
+        "InstanceProfileName": "410-my-role"
+      }
+    },
+    "LambdaFunction410mylambda": {
+      "UpdateReplacePolicy": "Retain",
+      "Type": "AWS::Lambda::Function",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "MemorySize": 512,
+        "Description": "",
+        "TracingConfig": {
+          "Mode": "PassThrough"
+        },
+        "Timeout": 180,
+        "RuntimeManagementConfig": {
+          "UpdateRuntimeOn": "Auto"
+        },
+        "Handler": "lambda_function.lambda_handler",
+        "Code": {
+          "SourceKMSKeyArn": {
+            "Ref": "LambdaFunction410mylambdaCodeSourceKMSKeyArnAFhFF"
+          },
+          "S3ObjectVersion": {
+            "Ref": "LambdaFunction410mylambdaCodeS3ObjectVersionN6cWg"
+          },
+          "S3Bucket": {
+            "Ref": "LambdaFunction410mylambdaCodeS3BucketEGQP1"
+          },
+          "ZipFile": {
+            "Ref": "LambdaFunction410mylambdaCodeZipFileS4OBZ"
+          },
+          "S3Key": {
+            "Ref": "LambdaFunction410mylambdaCodeS3KeyMwpHs"
+          },
+          "S3ObjectStorageMode": {
+            "Ref": "LambdaFunction410mylambdaCodeS3ObjectStorageModeiXmpT"
+          },
+          "ImageUri": {
+            "Ref": "LambdaFunction410mylambdaCodeImageUriGyg9d"
+          }
+        },
+        "Role": "arn:aws:iam::446205069645:role/service-role/410-my-lambda-role-ous8gkar",
+        "FileSystemConfigs": [],
+        "FunctionName": "410-my-lambda",
+        "Runtime": "python3.12",
+        "PackageType": "Zip",
+        "LoggingConfig": {
+          "LogFormat": "Text",
+          "LogGroup": "/aws/lambda/410-my-lambda"
+        },
+        "RecursiveLoop": "Terminate",
+        "Environment": {
+          "Variables": {
+            "BEDROCK_MODEL_ID": "openai.gpt-oss-120b-1:0"
+          }
+        },
+        "EphemeralStorage": {
+          "Size": 512
+        },
+        "Tags": [
+          {
+            "Value": "410",
+            "Key": "Team"
+          }
+        ],
+        "Architectures": [
+          "x86_64"
+        ]
+      }
+    },
+    "IAMManagedPolicyPolicyserviceroleAWSLambdaBasicExecutionRole03e225dbb0e64db888a7cfac1ea8e1e9": {
+      "UpdateReplacePolicy": "Retain",
+      "Type": "AWS::IAM::ManagedPolicy",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "ManagedPolicyName": "AWSLambdaBasicExecutionRole-03e225db-b0e6-4db8-88a7-cfac1ea8e1e9",
+        "Path": "/service-role/",
+        "Description": "",
+        "Groups": [],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Resource": "arn:aws:logs:us-east-1:446205069645:*",
+              "Action": "logs:CreateLogGroup",
+              "Effect": "Allow"
+            },
+            {
+              "Resource": [
+                "arn:aws:logs:us-east-1:446205069645:log-group:/aws/lambda/410-my-lambda:*"
+              ],
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:PutLogEvents"
+              ],
+              "Effect": "Allow"
+            }
+          ]
+        },
+        "Roles": [
+          "410-my-lambda-role-ous8gkar"
+        ],
+        "Users": []
+      }
+    },
+    "IAMRole410myrole": {
+      "UpdateReplacePolicy": "Retain",
+      "Type": "AWS::IAM::Role",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "Path": "/",
+        "MaxSessionDuration": 3600,
+        "RoleName": "410-my-role",
+        "Description": "Allows EC2 instances to call AWS services on your behalf.",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "ec2.amazonaws.com"
+              }
+            }
+          ]
+        },
+        "Tags": [
+          {
+            "Value": "410",
+            "Key": "Team"
+          }
+        ]
+      }
+    },
+    "LambdaPermissionFunction410mylambda": {
+      "UpdateReplacePolicy": "Retain",
+      "Type": "AWS::Lambda::Permission",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": "arn:aws:lambda:us-east-1:446205069645:function:410-my-lambda",
+        "Action": "lambda:InvokeFunction",
+        "SourceArn": "arn:aws:execute-api:us-east-1:446205069645:6kq5h4p1k4/*/*/",
+        "Principal": "apigateway.amazonaws.com"
+      }
+    },
+    "LambdaPermissionFunction410mylambdaPm": {
+      "UpdateReplacePolicy": "Retain",
+      "Type": "AWS::Lambda::Permission",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": "arn:aws:lambda:us-east-1:446205069645:function:410-my-lambda",
+        "Action": "lambda:InvokeFunctionUrl",
+        "FunctionUrlAuthType": "NONE",
+        "Principal": "arn:aws:iam::446205069645:role/service-role/410-my-lambda-role-ous8gkar"
+      }
+    },
+    "ApiGatewayV2Api": {
+      "UpdateReplacePolicy": "Retain",
+      "Type": "AWS::ApiGatewayV2::Api",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "IpAddressType": "ipv4",
+        "RouteSelectionExpression": "$request.method $request.path",
+        "DisableExecuteApiEndpoint": false,
+        "ProtocolType": "HTTP",
+        "Tags": {
+          "Team": "410"
+        },
+        "Name": "410-my-api"
+      }
+    },
+    "ApiGatewayV2RouteXJ": {
+      "UpdateReplacePolicy": "Retain",
+      "Type": "AWS::ApiGatewayV2::Route",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "Target": "integrations/xb35im6",
+        "RequestModels": {},
+        "AuthorizationScopes": [],
+        "ApiKeyRequired": false,
+        "RouteKey": "GET /",
+        "AuthorizationType": "NONE",
+        "ApiId": "6kq5h4p1k4"
+      }
+    },
+    "ApiGatewayV2IntegrationH6": {
+      "UpdateReplacePolicy": "Retain",
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "IntegrationUri": "arn:aws:lambda:us-east-1:446205069645:function:410-my-lambda",
+        "PayloadFormatVersion": "2.0",
+        "ConnectionType": "INTERNET",
+        "RequestTemplates": {},
+        "ResponseParameters": {},
+        "TimeoutInMillis": 30000,
+        "ApiId": "6kq5h4p1k4",
+        "IntegrationMethod": "POST",
+        "IntegrationType": "AWS_PROXY"
+      }
+    },
+    "LambdaPermissionFunction410mylambdaVM": {
+      "UpdateReplacePolicy": "Retain",
+      "Type": "AWS::Lambda::Permission",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": "arn:aws:lambda:us-east-1:446205069645:function:410-my-lambda",
+        "Action": "lambda:InvokeFunction",
+        "InvokedViaFunctionUrl": true,
+        "Principal": "arn:aws:iam::446205069645:role/service-role/410-my-lambda-role-ous8gkar"
+      }
+    },
+    "ApiGatewayV2Route": {
+      "UpdateReplacePolicy": "Retain",
+      "Type": "AWS::ApiGatewayV2::Route",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "Target": "integrations/is6p73i",
+        "RequestModels": {},
+        "AuthorizationScopes": [],
+        "ApiKeyRequired": false,
+        "RouteKey": "POST /",
+        "AuthorizationType": "NONE",
+        "ApiId": "6kq5h4p1k4"
+      }
+    },
+    "ApiGatewayV2Integration": {
+      "UpdateReplacePolicy": "Retain",
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "IntegrationUri": "arn:aws:lambda:us-east-1:446205069645:function:410-my-lambda",
+        "PayloadFormatVersion": "2.0",
+        "ConnectionType": "INTERNET",
+        "RequestTemplates": {},
+        "ResponseParameters": {},
+        "TimeoutInMillis": 30000,
+        "ApiId": "6kq5h4p1k4",
+        "IntegrationMethod": "POST",
+        "IntegrationType": "AWS_PROXY"
+      }
+    },
+    "IAMRole410mylambdaroleous8gkar": {
+      "UpdateReplacePolicy": "Retain",
+      "Type": "AWS::IAM::Role",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "Path": "/service-role/",
+        "ManagedPolicyArns": [
+          "arn:aws:iam::446205069645:policy/service-role/AWSLambdaBasicExecutionRole-03e225db-b0e6-4db8-88a7-cfac1ea8e1e9"
+        ],
+        "MaxSessionDuration": 3600,
+        "RoleName": "410-my-lambda-role-ous8gkar",
+        "Policies": [
+          {
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Resource": "arn:aws:bedrock:us-east-1::foundation-model/openai.gpt-oss-120b-1:0",
+                  "Action": [
+                    "bedrock:InvokeModel",
+                    "bedrock:InvokeModelWithResponseStream"
+                  ],
+                  "Effect": "Allow",
+                  "Sid": "InvokeSpecificBedrockModelOnly"
+                }
+              ]
+            },
+            "PolicyName": "410-my-lambda-policy"
+          }
+        ],
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              }
+            }
+          ]
+        },
+        "Tags": [
+          {
+            "Value": "410",
+            "Key": "Team"
+          }
+        ]
+      }
+    },
+    "LambdaPermissionFunction410mylambdaIR": {
+      "UpdateReplacePolicy": "Retain",
+      "Type": "AWS::Lambda::Permission",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": "arn:aws:lambda:us-east-1:446205069645:function:410-my-lambda",
+        "Action": "lambda:InvokeFunction",
+        "SourceArn": "arn:aws:execute-api:us-east-1:446205069645:6kq5h4p1k4/$default/GET/",
+        "Principal": "apigateway.amazonaws.com"
+      }
+    }
+  }
+}
